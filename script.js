@@ -1,270 +1,97 @@
-
-// =========================================
-// PORTFOLIO WEBSITE JAVASCRIPT
-// =========================================
-
-// Theme Toggle
+// Theme toggle (Dark default + Light Frosted Glass)
 const themeToggle = document.getElementById("theme-toggle");
 const body = document.body;
 
-// Load Saved Theme
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "dark") {
-    body.classList.add("dark");
-    themeToggle.innerHTML =
-        '<i class="fas fa-sun"></i>';
+function applyTheme(mode) {
+    const isLight = mode === "light";
+    body.classList.toggle("light", isLight);
+    themeToggle.innerHTML = isLight
+        ? '<i class="fas fa-moon"></i>'
+        : '<i class="fas fa-sun"></i>';
 }
 
-// Theme Switch
-themeToggle.addEventListener("click", () => {
+applyTheme(localStorage.getItem("portfolio_theme") || "dark");
 
-    body.classList.toggle("dark");
-
-    if (body.classList.contains("dark")) {
-
-        localStorage.setItem("theme", "dark");
-
-        themeToggle.innerHTML =
-            '<i class="fas fa-sun"></i>';
-
-    } else {
-
-        localStorage.setItem("theme", "light");
-
-        themeToggle.innerHTML =
-            '<i class="fas fa-moon"></i>';
-    }
-
+themeToggle?.addEventListener("click", () => {
+    const next = body.classList.contains("light") ? "dark" : "light";
+    localStorage.setItem("portfolio_theme", next);
+    applyTheme(next);
 });
 
+// Mobile navbar drawer
+const menuToggle = document.getElementById("menu-toggle");
+const navLinksContainer = document.getElementById("nav-links");
 
-// =========================================
-// SCROLL REVEAL ANIMATION
-// =========================================
+menuToggle?.addEventListener("click", () => {
+    const open = navLinksContainer.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+});
 
-const revealElements =
-    document.querySelectorAll(".reveal");
-
-function revealOnScroll() {
-
-    revealElements.forEach((element) => {
-
-        const windowHeight =
-            window.innerHeight;
-
-        const revealTop =
-            element.getBoundingClientRect().top;
-
-        const revealPoint = 120;
-
-        if (
-            revealTop <
-            windowHeight - revealPoint
-        ) {
-
-            element.classList.add("active");
-
-        }
-
+document.querySelectorAll(".nav-links a").forEach((link) => {
+    link.addEventListener("click", () => {
+        navLinksContainer?.classList.remove("open");
+        menuToggle?.setAttribute("aria-expanded", "false");
     });
+});
 
-}
+// Project category filters
+const filterBtns = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
 
-window.addEventListener(
-    "scroll",
-    revealOnScroll
+filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !match);
+        });
+    });
+});
+
+// Copy email helper
+const copyBtn = document.getElementById("copy-email-btn");
+copyBtn?.addEventListener("click", async () => {
+    const label = copyBtn.querySelector("span");
+    try {
+        await navigator.clipboard.writeText("adithyansumesh.10a@gmail.com");
+        if (label) label.textContent = "Copied!";
+        setTimeout(() => {
+            if (label) label.textContent = "Copy Email";
+        }, 1800);
+    } catch {
+        window.location.href = "mailto:adithyansumesh.10a@gmail.com";
+    }
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll(".reveal");
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.12 }
 );
+revealEls.forEach((el) => observer.observe(el));
 
-window.addEventListener(
-    "load",
-    revealOnScroll
-);
-
-
-// =========================================
-// ACTIVE NAVIGATION LINK
-// =========================================
-
-const sections =
-    document.querySelectorAll("section");
-
-const navLinks =
-    document.querySelectorAll("nav ul li a");
+// Active navigation link highlighting
+const sections = document.querySelectorAll("main section[id]");
+const navAnchors = document.querySelectorAll(".nav-links a");
 
 window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop =
-            section.offsetTop - 150;
-
-        const sectionHeight =
-            section.offsetHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY <
-            sectionTop + sectionHeight
-        ) {
-
-            current =
-                section.getAttribute("id");
-
+    let activeId = "";
+    sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 160) {
+            activeId = sec.id;
         }
-
     });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove(
-            "active-link"
-        );
-
-        if (
-            link.getAttribute("href") ===
-            `#${current}`
-        ) {
-
-            link.classList.add(
-                "active-link"
-            );
-
-        }
-
+    navAnchors.forEach((a) => {
+        a.classList.toggle("active-link", a.getAttribute("href") === `#${activeId}`);
     });
-
 });
-
-
-// =========================================
-// SMOOTH SCROLL
-// =========================================
-
-navLinks.forEach(link => {
-
-    link.addEventListener(
-        "click",
-        (e) => {
-
-            e.preventDefault();
-
-            const target =
-                document.querySelector(
-                    link.getAttribute("href")
-                );
-
-            if (target) {
-
-                target.scrollIntoView({
-                    behavior: "smooth"
-                });
-
-            }
-
-        }
-    );
-
-});
-
-
-// =========================================
-// TYPEWRITER EFFECT
-// =========================================
-
-const subtitle =
-    document.querySelector(
-        ".hero-content h3"
-    );
-
-if (subtitle) {
-
-    const originalText =
-        subtitle.textContent;
-
-    subtitle.textContent = "";
-
-    let index = 0;
-
-    function typeWriter() {
-
-        if (
-            index <
-            originalText.length
-        ) {
-
-            subtitle.textContent +=
-                originalText.charAt(index);
-
-            index++;
-
-            setTimeout(
-                typeWriter,
-                40
-            );
-        }
-
-    }
-
-    window.addEventListener(
-        "load",
-        typeWriter
-    );
-
-}
-
-
-// =========================================
-// BUTTON RIPPLE EFFECT
-// =========================================
-
-const buttons =
-    document.querySelectorAll(".btn");
-
-buttons.forEach(button => {
-
-    button.addEventListener(
-        "mouseenter",
-        () => {
-
-            button.style.transform =
-                "translateY(-4px)";
-
-        }
-    );
-
-    button.addEventListener(
-        "mouseleave",
-        () => {
-
-            button.style.transform =
-                "translateY(0)";
-
-        }
-    );
-
-});
-
-
-// =========================================
-// SCROLL TO TOP ON REFRESH
-// =========================================
-
-window.onbeforeunload = () => {
-
-    window.scrollTo(0, 0);
-
-};
-
-
-// =========================================
-// CONSOLE MESSAGE
-// =========================================
-
-console.log(
-    "%cPortfolio Loaded Successfully 🚀",
-    "color:#4f46e5;font-size:16px;font-weight:bold;"
-);
-

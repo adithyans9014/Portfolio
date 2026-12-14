@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adithyan S — Resume</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 28px 16px;
+            line-height: 1.45;
+        }
+        .toolbar {
+            max-width: 820px;
+            margin: 0 auto 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .toolbar a, .toolbar button {
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            text-decoration: none;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+        }
+        .toolbar button.primary {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        .page {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 34px 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        h1 { font-size: 24px; letter-spacing: -0.02em; }
+        .role { font-size: 13px; font-weight: 600; color: #2563eb; margin: 3px 0 6px; }
+        .contact { font-size: 12px; color: #334155; }
+        .contact a { color: #1d4ed8; text-decoration: none; }
+        section { margin-bottom: 14px; }
+        h2 {
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #1e293b;
+            border-bottom: 1px solid #cbd5e1;
+            padding-bottom: 3px;
+            margin-bottom: 7px;
+        }
+        p, li { font-size: 12.2px; color: #1e293b; }
+        ul { padding-left: 18px; }
+        li { margin-bottom: 5px; }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12.2px;
+            margin-bottom: 4px;
+        }
+        .muted { color: #475569; }
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .toolbar { display: none; }
+            .page { box-shadow: none; padding: 14px 18px; border-radius: 0; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <a href="index.html">← Back to Portfolio</a>
+        <div style="display:flex; gap:8px;">
+            <a href="Adithyan_S_Resume.pdf" download="Adithyan_S_Resume.pdf">Download PDF</a>
+            <button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+    </div>
+
+    <main class="page">
+        <header>
+            <h1>Adithyan S</h1>
+            <div class="role">BCA Student • Flutter &amp; Web Developer • Cybersecurity &amp; Cloud Enthusiast</div>
+            <div class="contact">
+                Email: <a href="mailto:adithyansumesh.10a@gmail.com">adithyansumesh.10a@gmail.com</a>
+                &nbsp;|&nbsp; GitHub: <a href="https://github.com/adithyans9014">github.com/adithyans9014</a>
+                &nbsp;|&nbsp; LinkedIn: <a href="https://www.linkedin.com/in/adithyan-s-88954b375/">linkedin.com/in/adithyan-s-88954b375</a>
+            </div>
+        </header>
+
+        <section>
+            <h2>Summary &amp; Biodata</h2>
+            <p>
+                Bachelor of Computer Applications (BCA) student at St. Berchmans College, Changanassery (2025–Present)
+                with interests in Mobile &amp; Web Development, Cybersecurity, Linux systems, and Cloud Computing.
+                Builds and ships cross-platform Flutter, Android/Kotlin, and web applications through
+                <strong>vibe coding using Google Antigravity</strong>, pairing rapid iteration with structured testing.
+            </p>
+        </section>
+
+        <section>
+            <h2>Projects (Built via Vibe Coding with Google Antigravity)</h2>
+            <ul>
+                <li>
+                    <strong>TimberRoll</strong> (Flutter, Dart, Android / Linux / Windows) —
+                    Endless 2D wooden toybox physics obstacle runner supporting accelerometer/gyro tilt, optional
+                    mic blow/clap gusts, touch paddles, keyboard controls, progressive levels, rare skins/themes,
+                    and upgradeable coin effects.
+                    (<span class="muted">github.com/adithyans9014/timber_roll</span>)
+                </li>
+                <li>
+                    <strong>Electronic Signal Detector</strong> (Flutter, Kotlin <code>TelephonyManager</code>, BLE, Wi-Fi) —
+                    Multi-signal Android scanner reading Wi-Fi APs, BLE beacons with Hot/Cold proximity finder,
+                    5G/LTE cellular towers, and 3-axis EMF waveforms with Simple/Detailed telemetry &amp; CSV/JSON export.
+                    (<span class="muted">github.com/adithyans9014/signal_detector</span>)
+                </li>
+                <li>
+                    <strong>Imposter</strong> (Flutter, Dart, Material 3) —
+                    Offline pass-and-play social deduction party game (3–13 players) with 3D press-and-hold reveal,
+                    Light/Dark frosted UI, custom word packs, optional timer, outcome audio cues, and scoreboard.
+                    (<span class="muted">github.com/adithyans9014/imposter</span>)
+                </li>
+                <li>
+                    <strong>OpenBar GNOME 50 Fork</strong> (JavaScript, GNOME Shell, CSS) —
+                    Updated floating frosted glass top-bar &amp; dock theming fork for GNOME 50 on CachyOS Linux.
+                    (<span class="muted">github.com/adithyans9014/openbar</span>)
+                </li>
+                <li>
+                    <strong>Expense Tracker &amp; Web Utilities</strong> (HTML5, CSS3, JavaScript) —
+                    Expense &amp; income tracking web app, To-Do List, and Hostel &amp; Mess system planning.
+                    (<span class="muted">github.com/adithyans9014/Expense-Tracker</span>)
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <p>
+                <strong>Mobile &amp; Systems:</strong> Flutter, Dart, Kotlin (Android MethodChannels), Linux (CachyOS / GNOME)<br>
+                <strong>Languages &amp; Web:</strong> HTML5, CSS3, JavaScript, C, C++, Java, Python<br>
+                <strong>Tools &amp; Workflow:</strong> Google Antigravity, Git, GitHub, Android SDK, VS Code
+            </p>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="row">
+                <strong>BCA — St. Berchmans College, Changanassery</strong>
+                <span class="muted">2025 – Pursuing</span>
+            </div>
+            <div class="row">
+                <strong>Higher Secondary — National Institute of Open Schooling (NIOS)</strong>
+                <span class="muted">2022 – 2024 | 75%</span>
+            </div>
+            <div class="row">
+                <strong>SSLC — Sree Narayana Public School</strong>
+                <span class="muted">2021 – 2022 | 90%</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Achievements</h2>
+            <ul>
+                <li><strong>Proficiency Prize:</strong> Awarded for outstanding academic performance in First Semester, BCA Department, St. Berchmans College.</li>
+                <li><strong>G-TEC MS Office Course:</strong> Completed certification with an <strong>S Grade</strong>.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
