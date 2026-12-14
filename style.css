@@ -692,6 +692,12 @@ body.light .filter-btn:hover {
 }
 
 /* Education & Achievements */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
 .timeline-stack {
     display: grid;
     gap: 14px;
