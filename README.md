@@ -5,7 +5,7 @@ Personal portfolio website showcasing projects, biodata, technical skills, educa
 ## Highlights
 - **Dark & Light Frosted Glass UI** with saved theme preference
 - **Vibe Coding with Google Antigravity** callout in Biodata & Projects
-- **Filterable Project Showcase** (`TimberRoll`, `Electronic Signal Detector`, `Imposter`, `OpenBar GNOME 50 Fork`, `Expense Tracker`, and web tools)
+- **Filterable Project Showcase** (`TimberRoll`, `Electronic Signal Detector`, `Imposter`, `Expense Tracker`, `To-Do List`, `Calculator App`)
 - **Downloadable & Printable Resume PDF** (`Adithyan_S_Resume.pdf` + `resume.html` print stylesheet)
 
 ## Live Links
